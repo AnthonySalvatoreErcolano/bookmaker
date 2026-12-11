@@ -1,0 +1,484 @@
+\documentclass[11pt,twoside,openright]{book}       
+%GEOMETRY%
+\usepackage[utf8]{inputenc}
+%\usepackage{mathpazo}
+%\usepackage{mathptmx}
+\usepackage{kpfonts}
+\usepackage{amsmath,amssymb,amsfonts, amsthm}
+\usepackage{mathtools}
+\usepackage{ stmaryrd }
+\usepackage{graphicx}
+\usepackage{array} 
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{comment}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage{standalone}
+\usepackage[mathscr]{euscript}
+\let\euscr\mathscr \let\mathscr\relax
+\usepackage[scr]{rsfso}
+\usepackage{yfonts}
+\usetikzlibrary{arrows}
+\usepackage{mathdots}
+\usepackage{mathrsfs}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+%\usepackage{tcolorbox}
+%\tcbuselibrary{theorems}
+%\newtcbtheorem[number within=section]{defn}{Definition}%
+%{colback=black!4,colframe=black!55,fonttitle=\bfseries}{th}
+%\newtcbtheorem[number within=section]{prop}{Proposition}%
+%{colback=black!4,colframe=black!55,fonttitle=\bfseries}{th}
+
+%%%%%%%%%%%%%%%%%%%%
+%Table of contents links
+%%%%%%%%%%%%%%%%%%%%
+\hypersetup{hidelinks, linktoc=all, bookmarksnumbered=true}
+\titleclass{\subsubsubsection}{straight}[\subsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+\renewcommand\theparagraph{\thesubsubsubsection.\arabic{paragraph}} % optional; useful if paragraphs are to be numbered
+
+\titleformat{\subsubsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+\titlespacing*{\subsubsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{5}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subparagraph{\@startsection{subparagraph}{6}{\parindent}%
+  {3.25ex \@plus1ex \@minus .2ex}%
+  {-1em}%
+  {\normalfont\normalsize\bfseries}}
+\def\toclevel@subsubsubsection{4}
+\def\toclevel@paragraph{5}
+\def\toclevel@paragraph{6}
+\def\l@subsubsubsection{\@dottedtocline{4}{7em}{4em}}
+\def\l@paragraph{\@dottedtocline{5}{10em}{5em}}
+\def\l@subparagraph{\@dottedtocline{6}{14em}{6em}}
+\makeatother
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{1}
+
+%%%% Red Box %%%%%%%
+\newmdenv[innerlinewidth=0.5pt, roundcorner=4pt,linecolor=red,innerleftmargin=6pt,
+innerrightmargin=6pt,innertopmargin=6pt,innerbottommargin=6pt]{box1}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%theorem definitions 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tcbuselibrary{theorems}
+\newtcbtheorem
+  []% init options
+  {definition}% name
+  {Definition}% title
+  {%
+    colback=black!4,
+    colframe=black!55,
+    fonttitle=\bfseries,
+  }% options
+  {def}% prefix
+
+
+
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{defn}{Definition}[section]
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{cor}{Corollary}[section]
+\newtheorem{ex}{Example}[section]
+\newtheorem{lemma}{Lemma}
+\newtheorem{Construction}{Construction}
+\newtheorem{Claim}{Claim}
+\newcommand{\thistheoremname}{}
+\newtheorem{genericthm}[thm]{\thistheoremname}
+\newenvironment{namedthm}[1]
+  {\renewcommand{\thistheoremname}{#1}%
+   \begin{genericthm}}
+  {\end{genericthm}}
+  \newtheorem*{sol}{Solution}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            LETTERING %%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% GOTHIC %
+\newcommand{\ga}{\textgoth{a}}
+\newcommand{\gb}{\textgoth{b}}
+\newcommand{\gc}{\textgoth{c}}
+\newcommand{\gd}{\textgoth{d}}
+\newcommand{\e}{\textgoth{e}}
+\newcommand{\gf}{\textgoth{f}}
+\newcommand{\g}{\textgoth{g}}
+\newcommand{\gh}{\textgoth{h}}
+\newcommand{\gi}{\textgoth{i}}
+\newcommand{\gj}{\textgoth{j}}
+\newcommand{\gk}{\textgoth{k}}
+\newcommand{\gl}{\textgoth{l}}
+\newcommand{\gm}{\textgoth{m}}
+
+\newcommand{\gA}{\textgoth{A}}
+\newcommand{\gI}{\textgoth{I}}
+
+
+% CAL % 
+
+\newcommand{\cA}{{\cal A}}
+\newcommand{\cB}{{\cal B}}
+\newcommand{\cC}{{\cal C}}
+\newcommand{\cD}{{\cal D}}
+\newcommand{\cE}{{\cal E}}
+\newcommand{\cF}{{\cal F}}
+\newcommand{\cG}{{\cal G}}
+\newcommand{\cH}{{\cal H}}
+\newcommand{\cI}{{\cal I}}
+\newcommand{\cJ}{{\cal J}}
+\newcommand{\cK}{{\cal K}}
+\newcommand{\cL}{{\cal L}}
+\newcommand{\cM}{{\cal M}}
+\newcommand{\cN}{{\cal N}}
+\newcommand{\cO}{{\cal O}}
+\newcommand{\cP}{{\cal P}}
+\newcommand{\cQ}{{\cal Q}}
+\newcommand{\cR}{{\cal R}}
+\newcommand{\cS}{{\cal S}}
+\newcommand{\cT}{{\cal T}}
+\newcommand{\cU}{{\cal U}}
+\newcommand{\cV}{{\cal V}}
+\newcommand{\cW}{{\cal W}}
+\newcommand{\cX}{{\cal X}}
+\newcommand{\cY}{{\cal Y}}
+\newcommand{\cZ}{{\cal Z}}
+
+% BLACKBOARD % 
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\bB}{\mathbb{B}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bD}{\mathbb{D}}
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bG}{\mathbb{G}}
+\newcommand{\bH}{\mathbb{H}}
+\newcommand{\bI}{\mathbb{I}}
+\newcommand{\bJ}{\mathbb{J}}
+\newcommand{\bK}{\mathbb{K}}
+\newcommand{\bL}{\mathbb{L}}
+\newcommand{\bM}{\mathbb{M}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bO}{\mathbb{O}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\bT}{\mathbb{T}}
+\newcommand{\bU}{\mathbb{U}}
+\newcommand{\bV}{\mathbb{V}}
+\newcommand{\bW}{\mathbb{W}}
+\newcommand{\bX}{\mathbb{X}}
+\newcommand{\bY}{\mathbb{Y}}
+\newcommand{\bZ}{\mathbb{Z}}
+
+% SCRIPT % 
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+
+% BOLD FACE  % 
+\def\bfa{\mathbf{a}}
+\def\bfb{\mathbf{b}}
+\def\bfc{\mathbf{c}}
+\def\bfd{\mathbf{d}}
+\def\bfe{\mathbf{e}}
+\def\bfo{\mathbf{0}}
+\def\bfp{\mathbf{p}}
+\def\bfq{\mathbf{q}}
+\def\bfr{\mathbf{r}}
+\def\bfs{\mathbf{s}}
+\def\bft{\mathbf{t}}
+\def\bfu{\mathbf{u}}
+\def\bfv{\mathbf{v}}
+\def\bfw{\mathbf{w}}
+\def\bfx{\mathbf{x}}
+\def\bfy{\mathbf{y}}
+\def\bfz{\mathbf{z}}	
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% CATEGORY CONSTRUCTIONS  % % 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\catname}[1]{{\normalfont\textbf{#1}}}
+\newcommand{\Set}{\catname{Set}}
+\newcommand{\Rel}{\catname{Rel}}
+\newcommand{\cat}{\mathbf{C}}
+\newcommand{\grp}{\textbf{Grp}}
+\newcommand{\ab}{\catname{Ab}}
+\newcommand{\cring}{\catname{CRing}}
+
+\newcommand{\ring}{\catname{Rng}}
+\newcommand{\rmod}{\catname{R-mod}}
+\newcommand{\ralg}{\catname{R-alg}}
+
+
+\newcommand{\obj}{\text{Obj}}
+\newcommand{\Hom}{\text{Hom}}
+\newcommand{\hc}{\Hom_\cat}
+
+\newcommand{\cop}{\mathbf{C}^{\text{op}}}
+\newcommand{\Aut}{\text{Aut}}
+\newcommand{\dom}{\text{dom }}
+\newcommand{\cod}{\text{cod }}
+\newcommand{\op}{^\text{op}}
+%%%%%% Natural Transformation Arrow %%%%%%%
+\newcommand{\naturalto}{%
+  \mathrel{\vbox{\offinterlineskip
+    \mathsurround=0pt
+    \ialign{\hfil##\hfil\cr
+      \normalfont\scalebox{1.2}{.}\cr
+%      \noalign{\kern-.05ex}
+      $\longrightarrow$\cr}
+  }}%
+}
+\makeatletter
+\newcommand*{\doublerightarrow}[2]{\mathrel{
+  \settowidth{\@tempdima}{$\scriptstyle#1$}
+  \settowidth{\@tempdimb}{$\scriptstyle#2$}
+  \ifdim\@tempdimb>\@tempdima \@tempdima=\@tempdimb\fi
+  \mathop{\vcenter{
+    \offinterlineskip\ialign{\hbox to\dimexpr\@tempdima+1em{##}\cr
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr}}}\limits^{\!#1}_{\!#2}}}
+\newcommand*{\triplerightarrow}[1]{\mathrel{
+  \settowidth{\@tempdima}{$\scriptstyle#1$}
+  \mathop{\vcenter{
+    \offinterlineskip\ialign{\hbox to\dimexpr\@tempdima+1em{##}\cr
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr\noalign{\kern.5ex}
+    \rightarrowfill\cr}}}\limits^{\!#1}}}
+\makeatother
+
+%MATRIX CONSTRUCTION%%%%%%
+
+\newcommand {\mat}  [1] {\left[\begin{array}{#1}}
+\newcommand {\rix}      {\end{array}\right]}
+
+
+\def\bmatrix#1{\left[\matrix{#1}\right]}
+\def\kbyk{k \times k}
+\def\mbym{m \times m}
+\def\mbyn{m \times n}
+\def\nbyn{n \times n}
+\def\pbyp{p \times p}
+\def\pbyn{p \times n}
+
+
+%% Redundant 
+\newcommand{\ps}{\mathscr{P}}
+%%%%%
+
+
+%%%%%%%%%%%%%%%%
+%%% Field Theory %%%
+%%%%%%%%%%%%%%%%%
+
+\newcommand{\gal}{\text{Gal}}
+\newcommand{\ch}{\text{char}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% No Classification %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\interior}[1]{%
+  {\kern0pt#1}^{\mathrm{o}}%
+}
+\def\Rnn{\mathbb{R}^{n\times n}}
+\def\Rmm{\mathbb{R}^{m\times m}}
+\def\Rpp{\mathbb{R}^{p\times p}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%RANDOMS 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\rad}{\text{rad }}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\lp}{\left(}
+\newcommand{\rp}{\right)}
+\newcommand{\lcm}{\text{lcm}}
+\newcommand{\nin}			{\noindent}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\tr}{\text{tr}}
+\newcommand{\pd}{\partial}
+\DeclareRobustCommand{\rchi}{{\mathpalette\irchi\relax}}
+\newcommand{\irchi}[2]{\raisebox{\depth}{$#1\chi$}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\chr}{\text{char}}
+\newcommand{\Aff}{Aff(\mathbb{C})}
+\newcommand{\ve}{\text{vec}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\isom}{\text{Isom}}
+\newcommand{\eisom}{\text{Isom}^+}
+\newcommand{\oisom}{\text{Isom}^-}
+\newcommand{\rr}{\mathbb{R}^2}
+\newcommand{\tl}{\trianglelefteq}
+\newcommand{\vp}{\varphi}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\im}{\text{img }}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\aut}[1]{\text{Aut}(#1)}
+\newcommand{\Zx}{\Z \times \Z}
+\newcommand{\gen}[1]{\langle #1 \rangle}
+\newcommand{\coker}{\text{coker}}
+\newcommand{\fld}{\catname{Fld}}
+\newcommand{\id}{\text{id}}
+\newcommand{\place}[2]{%
+  \overset{\substack{#1\\\smile}}{#2}%
+}
+\newcommand{\End}{\text{End}}
+\newcommand{\Span}{\text{Span}}
+\newcommand{\rnk}{\text{rk}}
+\newcommand{\Fix}{\text{Fix}}
+\newcommand{\bs}{\backslash}
+\newcommand{\Stab}{\text{Stab}}
+\newcommand{\Sym}{\text{Sym}}
+\newcommand{\card}{\text{Card }}
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Op}{\text{op}}
+\newcommand{\inn}{\text{Inn}}
+
+\newcommand{\GL}{\text{GL}}
+\newcommand{\SL}{\text{SL}}
+\newcommand{\SG}{\text{SG}}
+\newcommand{\Syl}{\text{Syl}}
+%%%%%%%%%%%%%%%%%%%%%%%
+% Pixel Art
+%%%%%%%%%%%%%%%%%%%%%%
+
+\def\pixels{
+  {0,0,0,1,1,0,0,0,1,0,0},
+  {0,0,1,0,0,1,0,1,0,1,0},
+  {0,1,0,1,0,0,1,0,0,0,1},
+  {1,0,1,0,1,0,0,1,0,1,0},
+  {1,0,0,1,0,1,0,0,1,0,0},
+  {0,1,0,0,1,1,1,0,0,1,0},
+  {0,0,1,0,0,1,0,1,0,0,1},
+  {0,1,0,1,0,0,1,0,1,0,1},
+  {1,0,0,0,1,0,0,1,0,1,0},
+  {0,1,0,1,0,1,0,0,1,0,0},
+  {0,0,1,0,0,0,1,1,0,0,0},
+  }
+\definecolor{pixel 0}{HTML}{FFFFFF}
+\definecolor{pixel 1}{HTML}{000000}
+
+\def \initial{
+{0,0,0,0,0},
+{0,0,0,1,0},
+{0,0,1,0,0},
+{0,0,0,1,0},
+{0,0,0,0,1},
+}
+
+\def \blankgrid{
+{0,0,0,0,0},
+{0,0,0,0,0},
+{0,0,0,0,0},
+{0,0,0,0,0},
+{0,0,0,0,0},
+}
+\def \itone{
+{0,0,0,0,0},
+{0,0,0,0,0},
+{0,0,1,1,0},
+{0,0,0,1,0},
+{0,0,0,0,0},
+}
+
+\def \ittwo{
+{0,0,0,0,0},
+{0,0,0,0,0},
+{0,0,1,1,0},
+{0,0,1,1,0},
+{0,0,0,0,0},
+}
+\def \achimFlammenkamp {
+{0,1,0,1,1,0,1,1,0,0,1,0},
+{0,0,1,0,1,1,1,0,1,1,1,0},
+{0,0,1,1,0,1,1,1,0,1,0,1},
+{0,1,0,1,1,1,0,1,1,1,0,1},
+{1,1,1,1,1,0,0,1,1,1,1,0},
+{0,1,1,0,1,1,1,0,1,0,0,1},
+{0,1,1,1,0,1,0,1,0,0,1,0},
+{0,1,1,0,1,1,1,0,0,1,1,0},
+{1,0,1,1,1,0,1,1,1,0,1,0},
+{1,0,0,1,1,0,0,1,0,1,0,1},
+{0,0,0,0,0,0,0,0,0,0,1,0},
+}
+\def \configone{
+{0,0,0,0,0,0,1},
+{0,1,0,1,0,0,0},
+{0,1,1,0,1,0,1},
+{0,0,1,0,0,1,0},
+{0,0,0,0,0,0,0},
+{0,1,0,1,0,1,0},
+{0,0,0,0,0,0,0},
+}
+\def \configonezoom {
+{1,0,1},
+{1,0,0},
+{0,0,0},
+}
+\def \confignonexampleone {
+{0,0,0},
+{0,1,0},
+{0,0,0},
+}
+\def \confignonexampletwo {
+{0,0,0},
+{0,0,0},
+{0,0,0},
+}

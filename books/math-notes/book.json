@@ -1,0 +1,31 @@
+{
+ "title": "Collected Mathematical Notes",
+ "author": "Anthony Ercolano",
+ "trim": "letter",
+ "binding": "paperback",
+ "interior": {
+  "engine": "latex",
+  "notes": "Interior is typeset with pdflatex, not the HTML pipeline: latex/build.py merges the Overleaf projects into one .tex. Black-and-white interior; inner margin 1.25 in (Lulu gutter for 600+ pages)."
+ },
+ "cover": {
+  "style": "modern-block",
+  "kicker": "Study Notes and Research",
+  "title_html": "Collected<br>Mathematical<br>Notes",
+  "spine_title": "Collected Mathematical Notes",
+  "back": [
+   "Notes in algebra, category theory, topology and analysis, with original research on Möbius transformations of polynomials.",
+   "This volume gathers my LaTeX notes from working through Dummit and Foote on groups, rings, modules and fields, Mac Lane’s <em>Categories for the Working Mathematician</em>, Munkres and Hatcher on topology, Folland on measure theory and real analysis, and cellular automata on groups.",
+   "It closes with a research paper on how Möbius transformations act on the roots of polynomials, written with B. Russo at Farmingdale State College, and two works in progress: linear fractional transformations of polynomials, and formal matrix rings."
+  ]
+ },
+ "source": {
+  "adapter": "books/math-notes/latex/build.py",
+  "notes": "Fetch each Overleaf project's main.tex (and Topology's \\input files) into ~/src as listed in build.py GROUPS; then python latex/build.py and pdflatex three times."
+ },
+ "volumes": [
+  {
+   "stem": "math-notes",
+   "pages": 698
+  }
+ ]
+}

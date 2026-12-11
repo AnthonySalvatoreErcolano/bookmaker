@@ -1,0 +1,28 @@
+\begin{thebibliography}{CGVW98}
+
+\bibitem[Bea91]{Beardon}
+Alan~F. Beardon.
+\newblock {\em Iteration of rational functions}, volume 132 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer-Verlag, New York, 1991.
+\newblock Complex analytic dynamical systems.
+
+\bibitem[CGVW98]{Char2Poly}
+J.~Cherly, L.~Gallardo, L.~Vaserstein, and E.~Wheland.
+\newblock Solving quadratic equations over polynomial rings of characteristic
+  two.
+\newblock {\em Publicacions Matemàtiques}, 42:131–142, 1998.
+
+\bibitem[HM87]{Harris}
+Gary Harris and Clyde Martin.
+\newblock The roots of a polynomial vary continuously as a function of the
+  coefficients.
+\newblock {\em Proceedings of the American Mathematical Society}, 100:390--392,
+  06 1987.
+
+\bibitem[{Vie}19]{Vieira}
+R.~S. {Vieira}.
+\newblock {Polynomials with symmetric zeros}.
+\newblock {\em arXiv e-prints}, page arXiv:1904.01940, Apr 2019.
+
+\end{thebibliography}

@@ -1,0 +1,112 @@
+% ===================== book additions =====================
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage[numbers]{natbib}
+\usepackage{bbm}
+\usepackage{tensor}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+% \Asterisk (free product) from mathabx, without loading the rest of mathabx
+\DeclareFontFamily{U}{mathb}{\hyphenchar\font45}
+\DeclareFontShape{U}{mathb}{m}{n}{<5> <6> <7> <8> <9> <10> gen * mathb <10.95> mathb10 <12> <14.4> <17.28> <20.74> <24.88> mathb12}{}
+\DeclareSymbolFont{mathb}{U}{mathb}{m}{n}
+\DeclareMathSymbol{\Asterisk}{2}{mathb}{"06}
+% quiver (commutative diagrams from q.uiver.app)
+\usetikzlibrary{calc}
+\usetikzlibrary{decorations.pathmorphing}
+\tikzset{curve/.style={settings={#1},to path={(\tikztostart)
+    .. controls ($(\tikztostart)!\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    and ($(\tikztostart)!1-\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    .. (\tikztotarget)\tikztonodes}},
+    settings/.code={\tikzset{quiver/.cd,#1}
+        \def\pv##1{\pgfkeysvalueof{/tikz/quiver/##1}}},
+    quiver/.cd,pos/.initial=0.35,height/.initial=0}
+\tikzset{tail reversed/.code={\pgfsetarrowsstart{tikzcd to}}}
+\tikzset{2tail/.code={\pgfsetarrowsstart{Implies[reversed]}}}
+\tikzset{2tail reversed/.code={\pgfsetarrowsstart{Implies}}}
+\tikzset{no body/.style={/tikz/dash pattern=on 0 off 1mm}}
+% row operations (Topology)
+\newlength{\rowidth}
+\AtBeginDocument{\setlength{\rowidth}{3em}}
+\providecommand{\ro}[1]{\xrightarrow{\mathmakebox[\rowidth]{#1}}}
+% theorem environments used by only some projects
+\newtheorem{claim}{Claim}[section]
+\newtheorem*{Sol}{Solution}
+\newtheorem{remark}{Remark}
+\newtheorem{fact}{Fact}[section]
+% macros used by only some projects (first definition wins)
+\providecommand{\Cls}{\text{cls}}
+\providecommand{\LT}{\text{LT}}
+\providecommand{\Ring}{\catname{Ring}}
+\providecommand{\TOP}{\catname{Top}}
+\providecommand\opn{\mathrel{\ooalign{$\subseteq$\cr\hidewidth\raise.225ex\hbox{$\circ\mkern.5mu$}\cr}}}
+\providecommand\cls{\mathrel{\ooalign{$\subseteq$\cr\hidewidth\raise.225ex\hbox{$\bullet\mkern.5mu$}\cr}}}
+\providecommand{\cntr}{\text{Cntr}}
+\providecommand{\eval}{\text{eval}}
+\providecommand{\frc}{\text{Frac}}
+\providecommand{\rel}{\text{rel }}
+\providecommand{\rem}{\text{remainder}}
+\providecommand{\Ann}{\text{Ann}}
+\providecommand{\SFix}{\text{SFix}}
+\providecommand{\TFix}{\text{TFix}}
+\providecommand{\Tor}{\text{Tor}}
+\providecommand{\ann}{\text{Ann}}
+\providecommand{\mult}{\text{mult}}
+\providecommand{\pgl}{\text{PGL}}
+\providecommand{\psl}{\text{PSL}}
+\providecommand{\tor}{\text{tor}}
+\providecommand{\Cin}{\mathbb{C}_\infty}
+\providecommand{\E}{\text{E}}
+\providecommand{\M}{\mathbb{M}}
+\providecommand{\bedit}[1]{#1}
+\providecommand{\p}{\mathcal{P}}
+\providecommand{\tc}{{\tilde{C}}}
+\providecommand{\ncl}{\text{ncl}}
+\providecommand{\stab}{\text{Stab}}
+\providecommand{\Mor}{\text{Mor}}
+\providecommand{\fun}{\text{Fun}}
+\providecommand{\nat}{\text{Nat}}
+\providecommand{\Gl}{\text{GL}}
+\providecommand{\Arr}{\text{Arr}}
+\providecommand{\Ens}{\catname{Ens}}
+\providecommand{\Mat}{\catname{Mat}}
+\providecommand{\Int}{\catname{Int}}
+\providecommand{\Fld}{\catname{Fld}}
+\providecommand{\Finord}{\catname{Finord}}
+\providecommand{\Cat}{\catname{Cat}}
+\providecommand{\catone}{\catname 1}
+\providecommand{\cattwo}{\catname 2}
+\providecommand{\catthree}{\catname 3}
+\providecommand{\grph}{\catname{Grph}}
+\providecommand{\Dom}{\catname{Dom}}
+\providecommand{\Vct}{\catname{Vct}}
+\providecommand{\Met}{\catname{Met}}
+\providecommand{\one}{\mathbbm{1}}
+\providecommand{\two}{\mathbbm{2}}
+\providecommand{\three}{\mathbbm{3}}
+\providecommand{\ba}{\mathbf{a}}
+\providecommand{\bb}{\mathbf{b}}
+\providecommand{\bc}{\mathbf{c}}
+\providecommand{\bd}{\mathbf{d}}
+\providecommand{\be}{\mathbf{e}}
+\providecommand{\bbf}{\mathbf{f}}
+\providecommand{\bg}{\mathbf{g}}
+\providecommand{\bh}{\mathbf{h}}
+\providecommand{\bi}{\mathbf{i}}
+\providecommand{\bj}{\mathbf{j}}
+\providecommand{\bk}{\mathbf{k}}
+\providecommand{\bl}{\mathbf{l}}
+\providecommand{\bm}{\mathbf{m}}
+\providecommand{\bn}{\mathbf{n}}
+\providecommand{\bo}{\mathbf{o}}
+\providecommand{\bp}{\mathbf{p}}
+\providecommand{\bq}{\mathbf{q}}
+\providecommand{\br}{\mathbf{r}}
+\providecommand{\bt}{\mathbf{t}}
+\providecommand{\bu}{\mathbf{u}}
+\providecommand{\bv}{\mathbf{v}}
+\providecommand{\bw}{\mathbf{w}}
+\providecommand{\bx}{\mathbf{x}}
+\providecommand{\by}{\mathbf{y}}
+\providecommand{\bz}{\mathbf{z}}
