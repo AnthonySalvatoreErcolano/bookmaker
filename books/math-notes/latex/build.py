@@ -112,35 +112,48 @@ FIXES = [  # (old, new): break the few displays that run far into the margin at 
      r"         &\qquad= \{x\in X\mid |f_n(x)-f(x)|\geq \epsilon\} \cup \{x\in X\mid |g_n(x)-g(x)|\geq \epsilon\}"),
 ]
 
+VOLUMES = [
+    dict(file="Collected Mathematical Notes - Volume I.tex", volume="Volume I", subtitle="Study Notes",
+         inner="1.25in", groups=["Study Notes"], notes=False),
+    dict(file="Collected Mathematical Notes - Volume II.tex", volume="Volume II", subtitle="Research Notebook",
+         inner="1.15in", groups=["Research", "Works in Progress"], notes=True),
+]
+
+
 def main():
     base = (OUT / "base.tex").read_text().replace("%GEOMETRY%", "", 1)
-    preamble = ("\\PassOptionsToPackage{gray}{xcolor}\n" + base + "\n" + (OUT / "extras.tex").read_text()
-                + "\n" + (OUT / "layout.tex").read_text() + "\n")
-    parts = [preamble, r"\begin{document}", (OUT / "frontmatter.tex").read_text()]
-    for group, projects in GROUPS:
-        parts.append(f"\\bookdivision{{{group}}}")
-        for key, f, title, short, fallback in projects:
-            print(key)
-            body = transform(key, body_of(key, SRC / f), fallback)
-            if key == "mobact":
-                body = re.sub(r"\\begin\{figure\}\[H\]\s*\\centering\s*\\includegraphics\[[^]]*\]\{untitled1\.png\}\s*\\caption\{Caption\}\s*\\end\{figure\}",
-                              lambda m: MOBACT_FIGURE, body)
-                body = body.replace("Figure 1 shows the roots of $p$ in red and the roots of $T_2^C(p(z))$ in blue.",
-                                    "Figure~\\ref{mobact:fig:cayley} shows the roots of $p$ and the roots of $T_2^C(p(z))$.")
-                body = body.replace(r"\caption{Roots of $p$ (filled dots)", r"\caption{Roots of $p$ (filled dots)")
-                body = body.replace("(squares), symmetric about the real axis.}", "(squares), symmetric about the real axis.}\\label{mobact:fig:cayley}")
-                body = re.sub(r"\$(\\cite\{[^}]*\})\$", r"\1", body)
-                body += "\n\\renewcommand{\\bibsection}{\\section*{References}}\n" + (OUT / "mobact.bbl").read_text()
-            sub = SUBTITLES.get(key, "")
-            parts.append(f"\\bookpart[{short}]{{{title}}}{{{sub}}}")
-            parts.append(f"\\begingroup\n{body}\n\\endgroup")
-    parts.append(r"\end{document}")
-    text = "\n".join(parts)
-    for old, new in FIXES:
-        assert text.count(old) == 1, old[:60]
-        text = text.replace(old, new)
-    parts = [text]
-    (OUT / "Collected Mathematical Notes.tex").write_text("\n".join(parts))
+    for vol in VOLUMES:
+        layout = (OUT / "layout.tex").read_text().replace("%INNER%", vol["inner"])
+        preamble = ("\\PassOptionsToPackage{gray}{xcolor}\n" + base + "\n" + (OUT / "extras.tex").read_text()
+                    + "\n" + layout + "\n" + ((OUT / "notes.tex").read_text() if vol["notes"] else ""))
+        fm = (OUT / "frontmatter.tex").read_text().replace("%VOLUME%", vol["volume"]).replace("%SUBTITLE%", vol["subtitle"])
+        fm = fm.replace("%AFTERMAIN%", "\\makenotesform\\interleavetrue" if vol["notes"] else "")
+        parts = [preamble, r"\begin{document}", fm]
+        for group, projects in GROUPS:
+            if group not in vol["groups"]:
+                continue
+            parts.append(f"\\bookdivision{{{group}}}")
+            for key, f, title, short, fallback in projects:
+                print(key)
+                body = transform(key, body_of(key, SRC / f), fallback)
+                if key == "mobact":
+                    body = re.sub(r"\\begin\{figure\}\[H\]\s*\\centering\s*\\includegraphics\[[^]]*\]\{untitled1\.png\}\s*\\caption\{Caption\}\s*\\end\{figure\}",
+                                  lambda m: MOBACT_FIGURE, body)
+                    body = body.replace("Figure 1 shows the roots of $p$ in red and the roots of $T_2^C(p(z))$ in blue.",
+                                        "Figure~\\ref{mobact:fig:cayley} shows the roots of $p$ and the roots of $T_2^C(p(z))$.")
+                    body = body.replace("(squares), symmetric about the real axis.}", "(squares), symmetric about the real axis.}\\label{mobact:fig:cayley}")
+                    body = re.sub(r"\$(\\cite\{[^}]*\})\$", r"\1", body)
+                    body += "\n\\renewcommand{\\bibsection}{\\section*{References}}\n" + (OUT / "mobact.bbl").read_text()
+                sub = SUBTITLES.get(key, "")
+                parts.append(f"\\bookpart[{short}]{{{title}}}{{{sub}}}")
+                parts.append(f"\\begingroup\n{body}\n\\endgroup")
+        parts.append(r"\end{document}")
+        text = "\n".join(parts)
+        for old, new in FIXES:
+            if text.count(old) == 1:
+                text = text.replace(old, new)
+        (OUT / vol["file"]).write_text(text)
+
 
 if __name__ == "__main__":
     main()

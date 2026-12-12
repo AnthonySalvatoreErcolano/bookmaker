@@ -1,0 +1,25 @@
+% ===================== interleaved notes pages (Volume II) =====================
+% After every main-matter page a dot-grid notes page is shipped, so each text page (recto) faces a notes page (verso).
+\newif\ifinterleave
+\newcount\notesform
+\newcommand{\makenotesform}{%
+  \setbox0=\hbox{\begin{tikzpicture}[x=1in,y=1in]
+    \path (0,0) rectangle (8.5,11);
+    \foreach \i in {0,...,31} {\foreach \j in {0,...,46} {
+      \fill[black!45] ({0.75+\i*0.19685},{0.9+\j*0.19685}) circle (0.45pt);}}
+    \node[anchor=base west, font=\small\scshape, text=black!60] at (0.75,10.45) {Notes};
+  \end{tikzpicture}}%
+  \immediate\pdfxform0 \global\notesform=\pdflastxform}
+\makeatletter
+\newcommand{\shipnotespage}{%
+  \begingroup\interleavefalse
+  \setbox0=\vbox to \paperheight{\vskip-1in\vskip-\voffset
+    \hbox{\kern-1in\kern-\hoffset\rlap{\pdfrefxform\notesform}%
+      \raisebox{0.45in}[0pt][0pt]{\kern0.75in\small\number\numexpr\c@page+1\relax}}\vss}%
+  \shipout\box0
+  \global\advance\c@page\@ne
+  \endgroup}
+% no blank page after part pages: the notes page already fills the verso
+\patchcmd{\@endpart}{\null\thispagestyle{empty}\newpage}{}{}{\PackageWarning{book}{endpart patch failed}}
+\makeatother
+\AddToHook{shipout/after}{\ifinterleave\shipnotespage\fi}

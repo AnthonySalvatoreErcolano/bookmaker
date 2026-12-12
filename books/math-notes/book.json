@@ -5,18 +5,13 @@
  "binding": "paperback",
  "interior": {
   "engine": "latex",
-  "notes": "Interior is typeset with pdflatex, not the HTML pipeline: latex/build.py merges the Overleaf projects into one .tex. Black-and-white interior; inner margin 1.25 in (Lulu gutter for 600+ pages)."
+  "notes": "Interior is typeset with pdflatex, not the HTML pipeline: latex/build.py merges the Overleaf projects into one .tex per volume. Black-and-white interior, large margins (outer 1.6 in); inner margin from pages.gutter_inner. Volume II interleaves a dot-grid notes page after every page."
  },
  "cover": {
   "style": "modern-block",
   "kicker": "Study Notes and Research",
   "title_html": "Collected<br>Mathematical<br>Notes",
-  "spine_title": "Collected Mathematical Notes",
-  "back": [
-   "Notes in algebra, category theory, topology and analysis, with original research on Möbius transformations of polynomials.",
-   "This volume gathers my LaTeX notes from working through Dummit and Foote on groups, rings, modules and fields, Mac Lane’s <em>Categories for the Working Mathematician</em>, Munkres and Hatcher on topology, Folland on measure theory and real analysis, and cellular automata on groups.",
-   "It closes with a research paper on how Möbius transformations act on the roots of polynomials, written with B. Russo at Farmingdale State College, and two works in progress: linear fractional transformations of polynomials, and formal matrix rings."
-  ]
+  "spine_title": "Collected Mathematical Notes"
  },
  "source": {
   "adapter": "books/math-notes/latex/build.py",
@@ -24,8 +19,32 @@
  },
  "volumes": [
   {
-   "stem": "math-notes",
-   "pages": 698
+   "stem": "math-notes-vol1",
+   "label": "Volume I",
+   "range": "Study Notes",
+   "numeral": "I",
+   "pages": 700,
+   "cover": {
+    "back": [
+     "Notes in algebra, category theory, topology and analysis.",
+     "This volume gathers my LaTeX notes from working through Dummit and Foote on groups, rings, modules and fields, Mac Lane’s <em>Categories for the Working Mathematician</em>, Munkres and Hatcher on topology, Folland on measure theory and real analysis, and cellular automata on groups.",
+     "Its companion, Volume II, holds my research, with a notes page facing every page."
+    ]
+   }
+  },
+  {
+   "stem": "math-notes-vol2",
+   "label": "Volume II",
+   "range": "Research Notebook",
+   "numeral": "II",
+   "pages": 124,
+   "cover": {
+    "back": [
+     "Research on Möbius transformations of polynomials, with room to keep working.",
+     "This volume holds a paper on how Möbius transformations act on the roots of polynomials, written with B. Russo at Farmingdale State College, and two works in progress: linear fractional transformations of polynomials, and formal matrix rings.",
+     "Every page faces a dot-grid notes page."
+    ]
+   }
   }
  ]
 }
