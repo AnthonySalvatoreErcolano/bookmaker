@@ -79,7 +79,7 @@ innerrightmargin=6pt,innertopmargin=6pt,innerbottommargin=6pt]{box1}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tcbuselibrary{theorems}
 \newtcbtheorem
-  []% init options
+  [number within=section]% init options
   {definition}% name
   {Definition}% title
   {%
@@ -97,9 +97,9 @@ innerrightmargin=6pt,innertopmargin=6pt,innerbottommargin=6pt]{box1}
 \newtheorem{prop}{Proposition}[section]
 \newtheorem{cor}{Corollary}[section]
 \newtheorem{ex}{Example}[section]
-\newtheorem{lemma}{Lemma}
+\newtheorem{lemma}{Lemma}[section]
 \newtheorem{Construction}{Construction}
-\newtheorem{Claim}{Claim}
+\newtheorem{Claim}{Claim}[section]
 \newcommand{\thistheoremname}{}
 \newtheorem{genericthm}[thm]{\thistheoremname}
 \newenvironment{namedthm}[1]
